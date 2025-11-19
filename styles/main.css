@@ -1,0 +1,269 @@
+/* custom property */
+:root {
+    --accent-color: #800000;  /* could also be coded #800 */
+    --gradient-color: #f6bb73;
+
+    --light_menu: white;
+    --mid_menu: antiquewhite;
+    --dark_menu: black;
+}
+
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* default styles */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: calc(15px + .2vw);
+    width: min(80%, 1024px);
+    line-height: 1.5;
+    margin: auto;
+    border: 2px solid var(--accent-color);
+}
+h1, h2, h3, p, ul {
+    padding: .25em 0;
+}
+a:hover, a:focus{
+    font-style: italic;
+    color: var(--accent-color);
+}
+h1 {
+    font-size: 150%;
+}
+h2 {
+    font-size: 130%;
+    color: var(--accent-color);
+}
+h3 {
+    font-size: 105%;
+}
+ul {
+    margin-left: 2em;
+}
+
+/* HEADER (mobile-first — logo hidden, centered text) */
+header {
+    line-height: 1.2;
+    border-bottom: 2px solid var(--accent-color);
+    background-image: linear-gradient(
+            30deg, var(--gradient-color) 0%, white 30%, white 65%, var(--gradient-color) 100%);
+    text-align: center;
+}
+header h2 {
+    font-size: 175%;
+    padding: .5em 0 0 0;
+}
+header h3 {
+    font-size: 130%;
+    font-style: italic;
+    padding-bottom: 1em;
+}
+
+/* hide header logo on mobile */
+header img {
+    display: none;
+}
+
+/* MAIN CONTENT — mobile = single column */
+main {
+    display: flex;
+    flex-direction: column-reverse; /* section first, aside second */
+    padding: 0 1em 1em;
+}
+main blockquote {
+    font-style: italic;
+    padding-left: 1em;
+}
+main h3 + img {
+    width: clamp(40px, 50%, 75px);
+    border: 4px double var(--accent-color);
+    border-radius: 10px;
+}
+
+/* SECTION (mobile-first) */
+section {
+    padding-left: .5em;
+    border-bottom: 2px solid var(--accent-color);
+}
+section img {
+    width: clamp(100px, 50%, 250px);
+    float: right;
+    margin: 0 1em .25em;
+}
+
+/* ASIDE (mobile-first) */
+aside {
+    padding-right: .5em;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--accent-color);
+}
+footer p {
+    text-align: center;
+    color: white;
+    padding: 1em 0;
+}
+
+/* FEATURED ARTICLE */
+.featured {
+    border-top: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding: .5em 0 1em;
+}
+
+/* NAVIGATION (mobile-first hamburger menu) */
+.navbar {
+    clear: left;
+    background-color: var(--accent-color);
+    position: relative;
+}
+.navbar a {
+    display: block;
+    padding: 1em;
+    text-decoration: none;
+    margin: 0 2px 2px 0;
+}
+.navbar a:link,
+.navbar a:visited {
+    color: var(--light_menu);
+}
+.navbar a:hover,
+.navbar a:focus,
+.navbar a.current {
+    background-color: var(--mid_menu);
+    color: var(--dark_menu);
+}
+.navbar ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* HAMBURGER CHECKBOX (hidden) */
+#menu-toggle {
+    display: none;
+}
+
+/* MENU BUTTON (hamburger) */
+.menu-btn {
+    display: inline-block;
+    padding: 1em;
+    color: var(--light_menu);
+    cursor: pointer;
+}
+.menu-btn::before {
+    content: "\2630"; /* hamburger icon */
+    margin-right: .5em;
+}
+
+/* toggle menu open/close */
+#menu-toggle:checked + .menu-btn::before {
+    content: "\2715"; /* X icon */
+}
+
+/* MOBILE MENU (hidden by default) */
+.menu {
+    position: absolute;
+    left: 0;
+    background-color: var(--accent-color);
+    width: 40%;
+    display: none;
+}
+#menu-toggle:checked + .menu-btn + .menu {
+    display: block;
+}
+
+.menu li {
+    text-align: left;
+}
+
+/* SUBMENU — right arrow on mobile */
+.submenu {
+    position: relative;
+}
+.submenu > a::after {
+    content: "\25B8"; /* right-pointing arrow */
+    margin-left: .25em;
+}
+
+/* DROPDOWN (mobile = slide-out) */
+.dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    background-color: var(--accent-color);
+    color: var(--light_menu);
+    display: none;
+}
+.dropdown > li a {
+    margin: 2px;
+}
+
+/* show submenu on hover */
+.submenu:hover > .dropdown {
+    display: block;
+}
+
+/* --------- DESKTOP BREAKPOINT (768px+) --------- */
+@media (min-width: 768px) {
+
+    /* TWO COLUMNS */
+    main {
+        flex-direction: row;
+    }
+    section {
+        flex-basis: 75%;
+        border-bottom: none;
+    }
+    aside {
+        flex-basis: 25%;
+    }
+
+    /* HEADER (logo appears, text left aligned) */
+    header {
+        text-align: left;
+    }
+    header img {
+        display: block;
+        width: clamp(40px, 15%, 80px);
+        float: left;
+        margin: .75em 1em;
+    }
+
+    /* DESKTOP NAVIGATION = horizontal menu */
+    .menu {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .menu li {
+        flex-basis: 20%;
+        text-align: center;
+    }
+
+    /* DESKTOP SUBMENU — down arrow */
+    .submenu > a::after {
+        content: "\25BE"; /* ▼ */
+    }
+
+    /* DROPDOWN drops straight down */
+    .dropdown {
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: auto;
+    }
+
+    /* hide hamburger on desktop */
+    .menu-btn {
+        display: none;
+    }
+}
